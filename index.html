@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>The Slow Shelf</title>
+    <meta
+      name="claude:search"
+      content="A poetry library styled as a garden gallery of hanging illustrated book covers. Readers pick a poet’s book, open it and turn through the poems. Poets add their own poems, which join the shelves."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gabriela&family=Quicksand:wght@500;700&family=Lora:ital@0;1&family=Caveat&family=Dancing+Script&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body style="overflow-x: hidden">
+    <main>
+      <svg
+        class="vine"
+        style="left: 0"
+        viewBox="0 0 120 220"
+        aria-hidden="true"
+      ></svg
+      ><svg
+        class="vine"
+        style="right: 0; transform: scaleX(-1)"
+        viewBox="0 0 120 220"
+        aria-hidden="true"
+      ></svg>
+      <header>
+        <div>
+          <h1>The Slow Shelf</h1>
+          <p id="hello" style="margin: 0"></p>
+        </div>
+        <input
+          id="search"
+          type="search"
+          placeholder="Find a poet or poem"
+          aria-label="Find a poet or poem"
+        />
+      </header>
+      <p id="status" role="status">Opening the library…</p>
+      <div class="stage">
+        <button
+          class="arrow"
+          id="left"
+          type="button"
+          aria-label="Scroll left"
+          style="left: 6px"
+        >
+          ‹
+        </button>
+        <div id="shelves"></div>
+        <svg
+          class="garden"
+          viewBox="0 0 1000 150"
+          preserveAspectRatio="xMidYMax slice"
+          aria-hidden="true"
+        ></svg>
+        <button
+          class="arrow"
+          id="right"
+          type="button"
+          aria-label="Scroll right"
+          style="right: 6px"
+        >
+          ›
+        </button>
+      </div>
+      <div class="soil">
+        <div class="menu" id="menu">
+          <button
+            id="burger"
+            type="button"
+            aria-label="Menu"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <nav class="dock">
+            <button id="all" type="button" aria-pressed="true">
+              <i>▤</i> All books
+            </button>
+            <button id="favs" type="button" aria-pressed="false">
+              <i>♡</i> Favorites <span id="fn"></span>
+            </button>
+            <button id="marks" type="button">
+              <i>❧</i> Bookmarks <span id="mn"></span>
+            </button>
+            <button id="random" type="button"><i>✦</i> Surprise me</button>
+            <button id="add" type="button"><i>✎</i> Add your poem</button>
+            <button id="join" type="button"><i>✿</i> Sign up</button>
+            <button id="login" type="button"><i>➜</i> Sign in</button>
+          </nav>
+        </div>
+      </div>
+    </main>
+
+    <dialog id="book" aria-labelledby="title">
+      <div class="open">
+        <div class="cover" id="cover">
+          <h2 id="poet"></h2>
+          <span id="count"></span>
+        </div>
+        <div class="leafpage" id="leaf">
+          <h2 id="title"></h2>
+          <div id="body"></div>
+          <div class="nav">
+            <button id="mark" type="button" aria-pressed="false">
+              Bookmark</button
+            ><button id="heart" type="button" aria-pressed="false">♡</button
+            ><button id="prev" type="button">Back</button
+            ><button id="close" type="button">Close book</button
+            ><button id="next" type="button">Next</button>
+          </div>
+          <details id="talk">
+            <summary id="tsum">Comments</summary>
+            <div id="clist"></div>
+            <input
+              id="cn"
+              maxlength="30"
+              placeholder="Your name"
+              aria-label="Your name"
+            />
+            <textarea
+              id="ct"
+              rows="2"
+              maxlength="1000"
+              placeholder="Say something kind or thoughtful"
+              aria-label="Your comment"
+            ></textarea>
+            <p id="cmsg" role="status"></p>
+            <button id="post" type="button">Post comment</button>
+          </details>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="mbox" aria-label="Your bookmarks">
+      <div class="paper">
+        <h2>Your bookmarks</h2>
+        <div id="mlist"></div>
+        <button id="mclose" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <dialog id="write" aria-label="Add your poem">
+      <div class="paper">
+        <h2>Add your poem</h2>
+        <input
+          id="fp"
+          maxlength="30"
+          placeholder="Pen name"
+          aria-label="Pen name"
+        />
+        <input
+          id="ft"
+          maxlength="80"
+          placeholder="Poem title"
+          aria-label="Poem title"
+        />
+        <select id="ff" aria-label="Poem font">
+          <option value="Lora">Font: Classic (Lora)</option>
+          <option value="Caveat">Font: Handwritten (Caveat)</option>
+          <option value="Dancing Script">Font: Flowing (Dancing Script)</option>
+          <option value="Special Elite">
+            Font: Typewriter (Special Elite)
+          </option>
+          <option value="Quicksand">Font: Soft (Quicksand)</option>
+        </select>
+        <textarea
+          id="fb"
+          rows="8"
+          placeholder="Your poem"
+          aria-label="Your poem"
+        ></textarea>
+        <label
+          >Book cover (optional)<input id="fc" type="file" accept="image/*"
+        /></label>
+        <p id="msg" role="status">
+          Your pen name, poem and cover will be visible to everyone who can open
+          this library.
+        </p>
+        <div class="nav">
+          <button id="cancel" type="button">Cancel</button
+          ><button id="save" type="button">Place on shelf</button>
+        </div>
+      </div>
+    </dialog>
+
+    <button id="me" hidden type="button" aria-label="Your profile">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+        <circle cx="12" cy="8" r="4.5" />
+        <path d="M3.5 21c0-4.5 3.8-7 8.500-7s8.500 2.500 8.500 7z" />
+      </svg>
+    </button>
+
+    <dialog id="signin" aria-labelledby="ltitle">
+      <div class="paper">
+        <h2 id="ltitle">Welcome back</h2>
+        <label>Email<input id="le" type="email" required autocomplete="email" /></label>
+        <label>Password<input id="lp" type="password" required autocomplete="current-password" /></label>
+        <p id="lmsg" role="status"></p>
+        <div class="nav">
+          <button id="lcancel" type="button">Close</button
+          ><button id="lgo" type="button">Sign in</button>
+        </div>
+        <p class="swap">New here? <button id="tojoin" type="button">Sign up</button></p>
+      </div>
+    </dialog>
+
+    <dialog id="profile" aria-labelledby="ptitle">
+      <div class="paper">
+        <h2 id="ptitle">Your works</h2>
+        <input id="pn" maxlength="30" readonly aria-label="Your pen name" />
+        <div id="plist"></div>
+        <button id="pclose" type="button">Close</button>
+        <button id="out" type="button">Sign out</button>
+      </div>
+    </dialog>
+
+    <dialog id="signup" aria-labelledby="stitle">
+      <div class="paper">
+        <h2 id="stitle">Join The Slow Shelf</h2>
+        <label>Pen name<input id="sn" maxlength="30" required autocomplete="nickname" /></label>
+        <label>Email<input id="se" type="email" required autocomplete="email" /></label>
+        <label>Password (8 characters or more)<input id="sp" type="password" minlength="8" required autocomplete="new-password" /></label>
+        <p id="smsg" role="status">This account stays in this browser only. Please don’t reuse an important password.</p>
+        <div class="nav">
+          <button id="scancel" type="button">Close</button
+          ><button id="sgo" type="button">Sign up</button>
+        </div>
+        <p class="swap">Already have an account? <button id="tologin" type="button">Sign in</button></p>
+      </div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
