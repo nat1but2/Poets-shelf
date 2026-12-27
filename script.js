@@ -2238,3 +2238,56 @@ $("bf").after(blooms);
   $("theme").title = "Light or dark";
   $("burger").title = "Menu";
 }
+
+// Sign in and sign up: tabs to switch, show password, live length hint
+["signin", "signup"].forEach((id) => {
+  const box = $(id),
+    paper = box.querySelector(".paper"),
+    pass = id === "signin" ? $("lp") : $("sp"),
+    other = () => $(id === "signin" ? "tojoin" : "tologin").onclick();
+  const tabs = document.createElement("div");
+  tabs.className = "tabs";
+  for (const [key, text] of [["signin", "Sign in"], ["signup", "Sign up"]]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = text;
+    if (key === id) b.setAttribute("aria-current", "page");
+    else b.onclick = other;
+    tabs.append(b);
+  }
+  paper.querySelector("h2").before(tabs);
+
+  const wrap = document.createElement("span"),
+    eye = document.createElement("button");
+  wrap.className = "pw";
+  eye.type = "button";
+  eye.className = "eye";
+  const reveal = (on) => {
+    pass.type = on ? "text" : "password";
+    eye.textContent = on ? "Hide" : "Show";
+    eye.setAttribute("aria-label", on ? "Hide password" : "Show password");
+  };
+  eye.onclick = (e) => {
+    e.preventDefault();
+    reveal(pass.type === "password");
+  };
+  reveal(false);
+  pass.before(wrap);
+  wrap.append(pass, eye);
+  box.addEventListener("close", () => reveal(false));
+
+  if (id !== "signup") return;
+  const hint = document.createElement("small");
+  hint.className = "meter";
+  const count = () => {
+    const left = 8 - pass.value.length;
+    hint.textContent = left > 0 ? `${left} more character${left > 1 ? "s" : ""} to go` : "✓ Long enough";
+    hint.classList.toggle("ok", left <= 0);
+  };
+  pass.addEventListener("input", count);
+  box.addEventListener("close", count);
+  count();
+  wrap.after(hint);
+});
+// the first field, not the tabs, gets the cursor when a form opens
+$("le").autofocus = $("sn").autofocus = true;
