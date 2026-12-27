@@ -8256,3 +8256,6 @@ html body #menu#menu#menu#menu .toc-menu #login { --hint: "Welcome back"; --icon
   html body #menu#menu#menu#menu .toc-menu button#random:not(#me) { height: 136px; }
   html body #menu#menu#menu#menu .toc-menu button#add:not(#me) { height: 140px; }
 }
+
+/* Roman numerals never follow the title's chosen font */
+#book#book .numeral { font-family: Gabriela, serif !important; font-style: normal; font-weight: 400; letter-spacing: normal; white-space: nowrap; }

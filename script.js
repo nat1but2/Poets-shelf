@@ -180,6 +180,13 @@ const roman = (n) => {
     while (n >= v) (o += r), (n -= v);
   return o;
 };
+// the numeral keeps one font, whatever font the poet picks for the title
+const numeral = (n) => {
+  const s = document.createElement("span");
+  s.className = "numeral";
+  s.textContent = roman(n) + ".";
+  return s;
+};
 // untitled poems go by their first line
 const label = (p) => p.title || p.body.trim().split("\n")[0];
 const favKey = (name, book) => (book ? "book:" + book.id : name);
@@ -328,8 +335,8 @@ function show(dir) {
   $("title").style.fontFamily = titleFontOf(p);
   $("poet").textContent = cur.name;
   $("count").textContent = `Poem ${n + 1} of ${cur.poems.length}`;
-  $("title").textContent =
-    cur.poems.length > 1 ? `${roman(n + 1)}. ${p.title}` : p.title;
+  $("title").textContent = p.title;
+  if (cur.poems.length > 1) $("title").prepend(numeral(n + 1), " ");
   $("body").replaceChildren(
     ...p.body.split("\n").map((text) => {
       const line = document.createElement("div");
@@ -356,7 +363,7 @@ function showContents(dir) {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "entry";
-      b.textContent = `${roman(i + 1)}.  ${label(p)}`;
+      b.append(numeral(i + 1), "  ", label(p));
       b.onclick = () => {
         n = i;
         show(1);
