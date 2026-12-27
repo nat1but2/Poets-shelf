@@ -2379,3 +2379,17 @@ $("burger").addEventListener("click", () => checkLikes());
 // read-only fields, so it only becomes editable once the reader reaches for it
 for (const type of ["pointerdown", "focus"])
   $("search").addEventListener(type, () => $("search").removeAttribute("readonly"));
+
+// Desktop: shrink the shelf menu a little more on short screens so it stays above the rod
+function fitMenu() {
+  const menu = document.querySelector(".menu .toc-menu");
+  menu.style.zoom = "";
+  if (!$("menu").classList.contains("shown") || innerWidth <= 600) return;
+  const stage = document.querySelector(".stage");
+  const rod = stage.getBoundingClientRect().top + (parseFloat(getComputedStyle(stage, "::before").top) || 0);
+  const room = rod - 8 - menu.getBoundingClientRect().top;
+  // never below 80%, so the titles stay readable
+  if (room < menu.offsetHeight) menu.style.zoom = Math.max(0.8, room / menu.offsetHeight);
+}
+$("burger").addEventListener("click", fitMenu);
+addEventListener("resize", fitMenu);

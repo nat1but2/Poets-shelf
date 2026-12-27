@@ -8230,3 +8230,18 @@ html body #menu#menu#menu#menu .toc-menu #login { --hint: "Welcome back"; --icon
   html body #menu#menu#menu#menu.shown .toc-menu { padding: 12px; }
   html body #menu#menu#menu#menu .toc-menu #me { box-sizing: border-box; justify-content: center; min-height: 122px; border-radius: 110px 110px 12px 12px; }
 }
+
+/* Compact desktop shelf: bookplate on one row, shorter books, so it ends above the rod */
+@media (min-width: 601px) {
+  html body #menu#menu#menu#menu.shown .toc-menu { padding: 10px 10px; border-radius: 60px 60px 14px 14px; }
+  html body #menu#menu#menu#menu .toc-menu #me { flex-direction: row; justify-content: center; gap: 10px; min-height: 58px; margin-bottom: 6px; padding: 4px 10px; border-radius: 48px 48px 10px 10px; text-align: left; }
+  html body #menu#menu#menu#menu .toc-menu #me i { width: 44px; height: 46px; }
+  html body #menu#menu#menu#menu .toc-menu #me::after { display: none; }
+  html body #menu#menu#menu#menu .toc-menu #me[data-new]:not([data-new=""])::after { display: block; content: attr(data-new) " new"; }
+  html body #menu#menu#menu#menu .toc-menu button:not(#me) { font-size: .78rem; padding: 8px 0 6px; }
+  html body #menu#menu#menu#menu .toc-menu button#all:not(#me) { height: 118px; }
+  html body #menu#menu#menu#menu .toc-menu button#favs:not(#me), html body #menu#menu#menu#menu .toc-menu button#login:not(#me) { height: 108px; }
+  html body #menu#menu#menu#menu .toc-menu button#marks:not(#me), html body #menu#menu#menu#menu .toc-menu button#join:not(#me) { height: 114px; }
+  html body #menu#menu#menu#menu .toc-menu button#random:not(#me) { height: 124px; }
+  html body #menu#menu#menu#menu .toc-menu button#add:not(#me) { height: 120px; }
+}
