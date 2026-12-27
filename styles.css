@@ -8064,3 +8064,23 @@ html body #today#today#today .paper .x:focus-visible {
     height: calc(var(--bow) * 0.68);
   }
 }
+
+/* Lower rod and slightly smaller books (the bows keep their size) */
+html body .stage { margin-top: 36px; }
+html body #shelves .hang { zoom: 0.9; }
+html body #shelves .hang::after { zoom: 1.1112; }
+@media (max-width: 600px), (max-height: 600px) {
+  html body .stage { margin-top: 16px; }
+}
+
+/* Header spacing: even gaps from the title down to the rod */
+html body header #hello { margin-top: 8px !important; }
+html body header #search { margin-top: 14px; }
+html body #status { margin-block: 16px 0; }
+html body .stage { margin-top: 44px; }
+@media (max-width: 600px), (max-height: 600px) {
+  html body header #hello { margin-top: 4px !important; }
+  html body header #search { margin-top: 8px; }
+  html body #status { margin-top: 12px; }
+  html body .stage { margin-top: 32px; }
+}
