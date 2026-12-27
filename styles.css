@@ -8114,3 +8114,21 @@ html body .stage { margin-top: 28px; }
 @media (max-width: 600px), (max-height: 600px) {
   html body .stage { margin-top: 24px; }
 }
+
+/* Profile button: garden wreath and songbird */
+:root {
+  --me-bloom: #e6aca8; --me-bloom-edge: #8c4a50;
+  --me-bird: #e8a58f; --me-bird-wing: #b5656b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --me-bloom: #bcc5ee; --me-bloom-edge: #4b4a7d;
+    --me-bird: #a9b4e6; --me-bird-wing: #7c70b0;
+  }
+}
+:root[data-theme="dark"] {
+  --me-bloom: #bcc5ee; --me-bloom-edge: #4b4a7d;
+  --me-bird: #a9b4e6; --me-bird-wing: #7c70b0;
+}
+html body #me#me { width: 60px; height: 62px; }
+html body #me#me:hover svg { rotate: -4deg; }
