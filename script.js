@@ -166,7 +166,7 @@ try {
   if (Array.isArray(m)) marks = m;
 } catch (e) {}
 function paintMark() {
-  $("mn").textContent = marks.length ? `(${marks.length})` : "";
+  $("mn").textContent = marks.length || "";
   if (!cur?.poems[n]) return;
   const on = !!user && marks.includes(keyOf(cur.poems[n]));
   $("mark").textContent = on ? "Bookmarked" : "Bookmark";

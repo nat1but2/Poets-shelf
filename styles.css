@@ -4443,3 +4443,12 @@ html body #book#book#book#book .leafpage .nav #mark[aria-pressed="true"] { --i: 
 html body #book#book#book#book .leafpage .nav #heart::before { content: ""; flex: none; width: 22px; height: 22px; margin: 0; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
 html body #book#book#book#book .leafpage .nav #heart::after { content: none; }
 html body #book#book#book#book .leafpage .nav :is(#heart, #mark)::before { color: inherit; opacity: 1; }
+
+/* Phone menu: bookmark count as a badge, and a brass nameplate for a header */
+@media (max-width: 600px) {
+  html body #menu#menu#menu#menu#menu.shown .dock #marks #mn { position: absolute; top: -7px; right: -5px; min-width: 22px; padding: 0 5px; border: 2px solid #4a2f1d; border-radius: 99px; background: #8c4a50; color: #fbf3e2; font: 700 0.75rem/20px Quicksand, sans-serif; text-align: center; }
+  html body #menu#menu#menu#menu#menu.shown .dock #marks #mn:empty { display: none; }
+  html body #menu#menu#menu#menu#menu.shown .dock::before { content: "The card catalogue"; order: -2; justify-self: start; margin: 0; padding: 4px 22px; border: 2px solid #4a2f1d; border-radius: 8px; background: radial-gradient(circle, #4a2f1d 2.5px, #0000 3px) left 5px center / 8px 8px no-repeat, radial-gradient(circle, #4a2f1d 2.5px, #0000 3px) right 5px center / 8px 8px no-repeat, linear-gradient(#f4d491, #d9ac5f); color: #3f2a1b; font: 1.15rem/32px Gabriela, serif; }
+  html body #menu#menu#menu#menu#menu.shown .dock::after { content: "Pull open a drawer to begin."; order: -1; grid-column: 1 / -1; position: static; width: auto; height: auto; margin: -2px 0 4px 2px; background: none; color: var(--p-ink); opacity: 0.75; font: 0.85rem/1.4 Quicksand, sans-serif; }
+}
+@media (max-width: 600px) { html body #menu#menu#menu#menu#menu.shown .dock::after { border: 0; border-radius: 0; box-shadow: none; inset: auto; transform: none; translate: none; } }
