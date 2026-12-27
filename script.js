@@ -103,11 +103,12 @@ function scene(h, look = {}) {
 }
 let comments = [];
 const LIKE = "♥like"; // likes are stored as hidden comment rows
+const MARK = "♥m|"; // bookmarks too: "♥m|1" saved, "♥m|0" removed, newest wins
 const keyOf = (p) => `${p.poet}|${p.title}|${p.at || 0}`;
 function paintComments() {
   if (!cur?.poems[n]) return;
   const list = comments.filter(
-    (c) => isFor(c.poem, cur.poems[n]) && c.text !== LIKE && !c.text.startsWith("♥c|"),
+    (c) => isFor(c.poem, cur.poems[n]) && c.text !== LIKE && !c.text.startsWith("♥c|") && !c.text.startsWith(MARK),
   );
   $("tsum").textContent = $("talkbtn").textContent = `Comments (${list.length})`;
   $("clist").replaceChildren(...list.map(commentCard));
@@ -428,11 +429,7 @@ $("post").onclick = async () => {
 $("mark").onclick = () => {
   if (!signedIn()) return;
   const k = keyOf(cur.poems[n]);
-  marks = marks.includes(k) ? marks.filter((x) => x !== k) : [...marks, k];
-  try {
-    localStorage.setItem("marks", JSON.stringify(marks));
-  } catch (e) {}
-  paintMark();
+  setMark(k, !marks.includes(k));
 };
 // each bookmark is a small book with a ribbon, its first line and a remove button
 function listMarks() {
@@ -470,12 +467,7 @@ function listMarks() {
       };
       remove.setAttribute("aria-label", "Remove bookmark: " + label(x.p));
       remove.onclick = () => {
-        marks = marks.filter((k) => k !== keyOf(x.p));
-        try {
-          localStorage.setItem("marks", JSON.stringify(marks));
-        } catch (e) {}
-        paintMark();
-        listMarks();
+        setMark(keyOf(x.p), false);
       };
       row.append(open, remove);
       return row;
@@ -487,6 +479,7 @@ function listMarks() {
 $("marks").onclick = () => {
   listMarks();
   $("mbox").showModal();
+  checkLikes(); // fetch what was saved on other devices
 };
 $("mclose").onclick = () => $("mbox").close();
 paintMark();
@@ -1190,7 +1183,7 @@ const myNotes = () => {
   if (!user) return [];
   const mine = saved.filter((p) => p.user_id === user.id);
   return comments
-    .filter((c) => c.name !== user.name && !c.text.startsWith("♥c|"))
+    .filter((c) => c.name !== user.name && !c.text.startsWith("♥c|") && !c.text.startsWith(MARK))
     .flatMap((c) => {
       const p = mine.find((x) => isFor(c.poem, x));
       return p ? [{ ...c, title: label(p), p }] : [];
@@ -1223,6 +1216,7 @@ function openNote(l) {
 }
 const seenAt = () => load("seen:" + user.id, 0);
 function badge() {
+  syncMarks();
   const fresh = user ? myNotes().filter(unread).length : 0;
   $("me").dataset.new = fresh || "";
   $("me").setAttribute(
@@ -2291,3 +2285,65 @@ $("bf").after(blooms);
 });
 // the first field, not the tabs, gets the cursor when a form opens
 $("le").autofocus = $("sn").autofocus = true;
+
+// Bookmarks follow the account. Changes not yet saved online wait in "pending".
+function keepMarks(list) {
+  marks = list;
+  try {
+    localStorage.setItem("marks", JSON.stringify(marks));
+  } catch (e) {}
+  paintMark();
+  if ($("mbox").open) listMarks();
+}
+function setMark(key, on) {
+  const store = "pending:" + user.id;
+  try {
+    localStorage.setItem(store, JSON.stringify({ ...load(store, {}), [key]: on }));
+  } catch (e) {}
+  keepMarks(on ? [...new Set([...marks, key])] : marks.filter((k) => k !== key));
+  sendMarks();
+}
+let sending = false;
+async function sendMarks() {
+  if (sending || !user || !apiReady) return;
+  sending = true;
+  const owner = user,
+    store = "pending:" + owner.id;
+  try {
+    let next;
+    // one at a time, including anything tapped while an earlier one was saving
+    while (user === owner && (next = Object.entries(load(store, {}))[0])) {
+      const [poem, on] = next;
+      const row = { poem, name: owner.name, text: MARK + (on ? 1 : 0), at: Date.now() };
+      await saveRow("comments", row);
+      comments.push(row);
+      const left = load(store, {});
+      if (left[poem] === on) delete left[poem];
+      localStorage.setItem(store, JSON.stringify(left));
+    }
+  } catch (e) {
+    // still pending: tried again at the next sync
+  }
+  sending = false;
+}
+function syncMarks() {
+  if (!user || !apiReady) return;
+  const newest = new Map();
+  comments
+    .filter((c) => c.name === user.name && c.text.startsWith(MARK))
+    .sort((a, b) => a.at - b.at)
+    .forEach((c) => newest.set(c.poem, c.text === MARK + 1));
+  const pending = load("pending:" + user.id, {});
+  // bookmarks made on this device before syncing existed are uploaded once
+  if (!load("marksOwner", null)) {
+    for (const k of marks) if (!newest.has(k) && !(k in pending)) pending[k] = true;
+    try {
+      localStorage.setItem("marksOwner", JSON.stringify(user.id));
+      localStorage.setItem("pending:" + user.id, JSON.stringify(pending));
+    } catch (e) {}
+  }
+  for (const [k, on] of Object.entries(pending)) newest.set(k, on);
+  keepMarks([...newest].filter(([, on]) => on).map(([k]) => k));
+  sendMarks();
+}
+document.addEventListener("visibilitychange", () => checkLikes());
