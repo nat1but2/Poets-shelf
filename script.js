@@ -1528,6 +1528,7 @@ function paintFlower() {
       return b;
     }),
   );
+  paintMe(); // keep the menu icon in step with the chosen flower
 }
 
 // Corner close buttons reuse the existing Close actions
@@ -2171,7 +2172,16 @@ function paintMe() {
 <path class="me-moon" d="M35.5 10q2 2 4 0" fill="none" stroke="#33261f" stroke-width="1.2" stroke-linecap="round"/>
 <g class="me-sun"><circle cx="8" cy="11" r="4.5" fill="#f6c65b"/><path d="M8 2.5v2M8 17.5v2M-.5 11h2M14.5 11h2M2 5l1.500 1.500M12.500 15.500 14 17M2 17l1.500-1.500M12.500 6.500 14 5" stroke="#e9a23b" stroke-width="1.3" stroke-linecap="round"/></g>
 <g class="me-moon" fill="#f8e3a8"><path d="M10 3a8 8 0 1 0 5 13a7 7 0 0 1-5-13Z"/><circle cx="19" cy="6" r="1.1"/><circle cx="4" cy="24" r=".9"/></g></svg></i> Your profile`;
-  $("me").querySelector("text").textContent = (user?.name || "?").charAt(0).toUpperCase();
+  // your chosen flower sits inside the wreath; the initial is only a fallback
+  const initial = $("me").querySelector("text");
+  initial.textContent = (user?.name || "?").charAt(0).toUpperCase();
+  try {
+    initial.insertAdjacentHTML(
+      "afterend",
+      `<svg x="14" y="19" width="32" height="32" viewBox="-28 -28 56 56">${FLOWERS[myFlower()]}</svg>`,
+    );
+    initial.remove();
+  } catch (e) {} // flowers not loaded yet: keep the initial
 }
 
 // cover flower: a little garden of tiles in place of the dropdown
@@ -2393,3 +2403,6 @@ function fitMenu() {
 }
 $("burger").addEventListener("click", fitMenu);
 addEventListener("resize", fitMenu);
+
+// all the flowers exist by now, so repaint if someone is already signed in
+if (user) paintMe();

@@ -8245,3 +8245,14 @@ html body #menu#menu#menu#menu .toc-menu #login { --hint: "Welcome back"; --icon
   html body #menu#menu#menu#menu .toc-menu button#random:not(#me) { height: 124px; }
   html body #menu#menu#menu#menu .toc-menu button#add:not(#me) { height: 120px; }
 }
+
+/* Book titles sit centred between the gilt bands, with the icon below them */
+@media (min-width: 601px) {
+  html body #menu#menu#menu#menu .toc-menu button:not(#me) { justify-content: center; padding: 8px 0 32px; letter-spacing: 0; }
+  html body #menu#menu#menu#menu .toc-menu button:not(#me) i { position: absolute; bottom: 7px; left: 50%; translate: -50% 0; }
+  html body #menu#menu#menu#menu .toc-menu button#all:not(#me) { height: 124px; }
+  html body #menu#menu#menu#menu .toc-menu button#favs:not(#me), html body #menu#menu#menu#menu .toc-menu button#login:not(#me) { height: 118px; }
+  html body #menu#menu#menu#menu .toc-menu button#marks:not(#me), html body #menu#menu#menu#menu .toc-menu button#join:not(#me) { height: 128px; }
+  html body #menu#menu#menu#menu .toc-menu button#random:not(#me) { height: 136px; }
+  html body #menu#menu#menu#menu .toc-menu button#add:not(#me) { height: 140px; }
+}
