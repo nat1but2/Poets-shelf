@@ -8224,3 +8224,9 @@ html body #menu#menu#menu#menu .toc-menu #login { --hint: "Welcome back"; --icon
   html body #menu#menu#menu#menu .toc-menu button[aria-pressed="true"]::before { bottom: -20px; right: 13px; width: 9px; height: 25px; }
   html body #menu#menu#menu#menu .toc-menu::after { height: 10px; }
 }
+
+/* Profile highlight follows the curve of the arch, same gap on top and sides */
+@media (min-width: 601px) {
+  html body #menu#menu#menu#menu.shown .toc-menu { padding: 12px; }
+  html body #menu#menu#menu#menu .toc-menu #me { box-sizing: border-box; justify-content: center; min-height: 122px; border-radius: 110px 110px 12px 12px; }
+}

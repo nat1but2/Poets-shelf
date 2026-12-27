@@ -2374,3 +2374,8 @@ document.addEventListener("visibilitychange", () => checkLikes());
 addEventListener("focus", () => checkLikes());
 addEventListener("pageshow", () => checkLikes());
 $("burger").addEventListener("click", () => checkLikes());
+
+// Browsers drop the saved sign-in name into the search bar, but they skip
+// read-only fields, so it only becomes editable once the reader reaches for it
+for (const type of ["pointerdown", "focus"])
+  $("search").addEventListener(type, () => $("search").removeAttribute("readonly"));
