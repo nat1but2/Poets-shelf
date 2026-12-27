@@ -207,9 +207,11 @@ function openBook(name, poems, i, book) {
   n = i ?? (poems.length > 1 ? -1 : 0); // -1 is the contents page
   $("cover").style.setProperty("--c", bookColor(name, poems, book));
   $("talk").style.setProperty("--c", bookColor(name, poems, book)); // comments match the book
-  show();
   $("book").showModal();
+  document.documentElement.classList.add("reading");
+  show(); // after opening, so line positions can be measured
 }
+$("book").addEventListener("close", () => document.documentElement.classList.remove("reading"));
 const SKIES = ["Day", "Night", "Golden", "Peach", "Lavender"];
 // newest chosen look among a poet's poems
 // "Mixed": a random arrangement, the same every time for the same number
@@ -377,15 +379,20 @@ $("toc").onclick = () => {
 function bloom(dir) {
   document.querySelectorAll(".drift").forEach((e) => e.remove());
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  [$("title"), ...$("body").children].forEach((el, i) =>
+  const phone = matchMedia("(hover: none), (max-width: 600px)").matches;
+  // Only lines on screen are animated; the rest cost work nobody can see.
+  const lines = [$("title"), ...$("body").children].filter(
+    (el) => el.getBoundingClientRect().top < innerHeight,
+  );
+  lines.forEach((el, i) =>
     el.animate(
       [
-        { opacity: 0, transform: `translate(${dir * 14}px, 8px)` },
-        { opacity: 1, transform: "none" },
+        { opacity: 0, transform: `translate3d(${dir * 14}px, 8px, 0)` },
+        { opacity: 1, transform: "translate3d(0, 0, 0)" },
       ],
       {
-        duration: 900,
-        delay: Math.min(i * 110, 1300),
+        duration: phone ? 450 : 900,
+        delay: phone ? Math.min(i * 45, 450) : Math.min(i * 110, 1300),
         easing: "cubic-bezier(0.22, 0.61, 0.36, 1)",
         fill: "backwards",
       },

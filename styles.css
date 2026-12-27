@@ -4395,3 +4395,6 @@ html body #mbox#mbox .bm .bm-remove { color: var(--p-soft); }
 html body #mbox#mbox .paper .x::before { content: none; }
 html body #write#write .fontpick { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: var(--p-card); }
 html body #write#write .fontpick summary { border: 0; }
+
+/* While a book is open, the scenery behind it holds still so reading stays smooth */
+html.reading body *:not(dialog, dialog *), html.reading body *:not(dialog, dialog *)::before, html.reading body *:not(dialog, dialog *)::after { animation-play-state: paused !important; }
