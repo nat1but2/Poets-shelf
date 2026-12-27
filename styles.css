@@ -4361,3 +4361,37 @@ html body #menu#menu#menu#menu .dock button:is(:hover, :focus-visible, :active, 
   html body #menu#menu#menu#menu#menu.shown .dock button:not([hidden])::after { color: #6d5646; opacity: 1; }
 }
 @media (max-width: 600px) { html body #menu#menu#menu#menu#menu.shown .dock button:not([hidden])::after { padding: 0; } }
+
+/* Add your poem: frame closes flush, footer rests on the bottom edge */
+html body #write#write .paper { padding-bottom: 0; border-color: var(--accent); background: var(--p-bg); color: var(--p-ink); }
+html body #write#write .paper::before { background: var(--p-bg); }
+html body #write#write .paper .nav { bottom: 0; flex: none; margin: 8px 0 0; padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--p-bg); border-top-color: var(--accent); }
+html body #write#write :is(input:not([type="file"]), textarea#fb, select, summary, fieldset, .upload, #addpage) { background: var(--p-card); color: var(--p-ink); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+html body #write#write ::placeholder { color: var(--p-ink); opacity: .6; }
+html body #write#write :is(h2, h3, .sub, #words, #msg, legend) { color: var(--p-ink); }
+html body #write#write :is(h2, h3) { color: var(--accent); }
+@media (max-width: 600px) {
+  html body dialog#write#write[open] { width: 100%; max-width: 100%; padding: 0; border: 0; background: transparent; overflow: hidden; }
+  html body #write#write .paper { border-bottom: 0; border-radius: 28px 28px 0 0; }
+}
+
+/* Bookmarks: ribbon markers that follow the light or dark theme */
+html body #mbox#mbox .paper { padding: 22px 18px calc(22px + env(safe-area-inset-bottom, 0px)); border: 0; border-top: 4px solid var(--accent); background: var(--p-bg); color: var(--p-ink); text-align: left; }
+html body #mbox#mbox .crest { display: none; }
+html body #mbox#mbox .paper h2 { margin: 0 0 18px; padding-right: 48px; color: var(--p-ink); font-size: 1.45rem; line-height: 38px; text-align: left; }
+html body #mbox#mbox .paper .x { top: 22px; right: 18px; width: 38px; height: 38px; border: 0; outline: 0; border-radius: 50%; background: var(--p-card); box-shadow: none; color: var(--p-ink); font: 1.4rem/1 sans-serif; }
+html body #mbox#mbox .paper .x > * { display: none; }
+html body #mbox#mbox .paper .x::before { content: "×"; position: static; background: none; width: auto; height: auto; }
+html body #mbox#mbox .paper .x::after { content: none; }
+html body #mbox#mbox #mlist.empty { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 8px 24px 20px; border: 0; text-align: center; line-height: 1.6; }
+/* an open book with a ribbon waiting in it */
+html body #mbox#mbox #mlist.empty::before { content: ""; width: 132px; height: 82px; border: 5px solid var(--accent); border-top: 0; border-radius: 6px 6px 14px 14px; background: linear-gradient(var(--accent), var(--accent)) 62% 0 / 12px 62px no-repeat, linear-gradient(90deg, var(--p-card) 46%, var(--p-tab) 50%, var(--p-card) 54%); }
+html body #mbox#mbox .bm { position: relative; margin: 0 0 12px; padding: 12px 12px 6px 46px; border: 0; border-radius: 6px 16px 16px 6px; background: var(--p-card); color: var(--p-ink); }
+/* the ribbon takes the colour of its book */
+html body #mbox#mbox .bm::before { content: ""; position: absolute; top: 0; left: 14px; width: 18px; height: 58px; background: var(--c, var(--accent)); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
+html body #mbox#mbox .bm .bm-open { color: var(--p-ink); box-shadow: none; }
+html body #mbox#mbox .bm .bm-book { display: none; }
+html body #mbox#mbox .bm .bm-remove { color: var(--p-soft); }
+html body #mbox#mbox .paper .x::before { content: none; }
+html body #write#write .fontpick { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: var(--p-card); }
+html body #write#write .fontpick summary { border: 0; }

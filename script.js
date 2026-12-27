@@ -455,6 +455,7 @@ function listMarks() {
         el("small", "", "by " + x.name),
         el("i", "", x.p.body.trim().split("\n")[0]),
       );
+      row.style.setProperty("--c", book.style.getPropertyValue("--c"));
       open.append(book, words);
       open.onclick = () => {
         $("mbox").close();
