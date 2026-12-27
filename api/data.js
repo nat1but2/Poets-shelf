@@ -114,18 +114,28 @@ async function supabase(path, options = {}) {
   return response;
 }
 
+// Supabase returns a limited number of rows per request (1000 by default),
+// so keep asking until a page comes back empty
+async function selectAll(path) {
+  const rows = [];
+  for (;;) {
+    const page = await select(`${path}&limit=1000&offset=${rows.length}`);
+    if (!page.length) return rows;
+    rows.push(...page);
+  }
+}
+
 async function getData() {
-  const [booksResponse, poemsResponse, commentsResponse] = await Promise.all([
+  const [booksResponse, poemsResponse, comments] = await Promise.all([
     supabase("books?select=id,user_id,poet,title,cover,font,at&order=at.asc"),
     supabase(
       "poems?select=id,poet,title,body,cover,font,at,user_id,book_id,position,section&order=at.asc",
     ),
-    supabase("comments?select=poem,name,text,at&order=at.asc"),
+    selectAll("comments?select=poem,name,text,at&order=at.asc,name.asc,poem.asc,text.asc"),
   ]);
-  const [books, poems, comments] = await Promise.all([
+  const [books, poems] = await Promise.all([
     booksResponse.json(),
     poemsResponse.json(),
-    commentsResponse.json(),
   ]);
   return { books, poems, comments };
 }
