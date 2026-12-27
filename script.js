@@ -1923,7 +1923,9 @@ paintTheme();
 // keep the floating buttons in the same layer as the menu, so its sheet opens over them
 document
   .querySelector("main")
-  .append($("theme"), $("daily"), $("sound"), $("me"));
+  .append($("theme"), $("daily"), $("sound"));
+// your profile sits first in the menu
+document.querySelector(".menu .dock").prepend($("me"));
 
 // Font pickers that open inside the form. The hidden selects still hold the values.
 // the book title gets its own font, saved in the book's title-font slot
@@ -2153,7 +2155,7 @@ paintVolume();
 
 // profile button: your initial in a garden wreath, with a songbird that sleeps at night
 function paintMe() {
-  $("me").innerHTML = `<svg viewBox="0 0 60 62" aria-hidden="true">
+  $("me").innerHTML = `<i><svg viewBox="0 0 60 62" aria-hidden="true">
 <circle cx="30" cy="35" r="23" fill="none" stroke="#7a6048" stroke-width="3"/>
 <ellipse cx="30" cy="12" rx="3.2" ry="6" transform="rotate(0 30 35) rotate(68 30 12)" fill="#6f9468"/><ellipse cx="30" cy="12" rx="3.2" ry="6" transform="rotate(24 30 35) rotate(68 30 12)" fill="#8fae8b"/><ellipse cx="30" cy="12" rx="3.2" ry="6" transform="rotate(48 30 35) rotate(68 30 12)" fill="#6f9468"/><ellipse cx="30" cy="12" rx="3.2" ry="6" transform="rotate(72 30 35) rotate(68 30 12)" fill="#8fae8b"/><ellipse cx="30" cy="12" rx="3.2" ry="6" transform="rotate(96 30 35) rotate(68 30 12)" fill="#6f9468"/><ellipse cx="30" cy="12" rx="3.2" ry="6" transform="rotate(120 30 35) rotate(68 30 12)" fill="#8fae8b"/><ellipse cx="30" cy="12" rx="3.2" ry="6" transform="rotate(144 30 35) rotate(68 30 12)" fill="#6f9468"/><ellipse cx="30" cy="12" rx="3.2" ry="6" transform="rotate(168 30 35) rotate(68 30 12)" fill="#8fae8b"/><ellipse cx="30" cy="12" rx="3.2" ry="6" transform="rotate(192 30 35) rotate(68 30 12)" fill="#6f9468"/><ellipse cx="30" cy="12" rx="3.2" ry="6" transform="rotate(216 30 35) rotate(68 30 12)" fill="#8fae8b"/><ellipse cx="30" cy="12" rx="3.2" ry="6" transform="rotate(240 30 35) rotate(68 30 12)" fill="#6f9468"/><ellipse cx="30" cy="12" rx="3.2" ry="6" transform="rotate(264 30 35) rotate(68 30 12)" fill="#8fae8b"/><ellipse cx="30" cy="12" rx="3.2" ry="6" transform="rotate(288 30 35) rotate(68 30 12)" fill="#6f9468"/><ellipse cx="30" cy="12" rx="3.2" ry="6" transform="rotate(312 30 35) rotate(68 30 12)" fill="#8fae8b"/><ellipse cx="30" cy="12" rx="3.2" ry="6" transform="rotate(336 30 35) rotate(68 30 12)" fill="#6f9468"/>
 <circle cx="30" cy="35" r="18" style="fill:var(--me-page);stroke:var(--me-edge)" stroke-width="2"/>
@@ -2168,7 +2170,7 @@ function paintMe() {
 <circle class="me-sun" cx="37.5" cy="10" r="1.5" fill="#33261f"/>
 <path class="me-moon" d="M35.5 10q2 2 4 0" fill="none" stroke="#33261f" stroke-width="1.2" stroke-linecap="round"/>
 <g class="me-sun"><circle cx="8" cy="11" r="4.5" fill="#f6c65b"/><path d="M8 2.5v2M8 17.5v2M-.5 11h2M14.5 11h2M2 5l1.500 1.500M12.500 15.500 14 17M2 17l1.500-1.500M12.500 6.500 14 5" stroke="#e9a23b" stroke-width="1.3" stroke-linecap="round"/></g>
-<g class="me-moon" fill="#f8e3a8"><path d="M10 3a8 8 0 1 0 5 13a7 7 0 0 1-5-13Z"/><circle cx="19" cy="6" r="1.1"/><circle cx="4" cy="24" r=".9"/></g></svg>`;
+<g class="me-moon" fill="#f8e3a8"><path d="M10 3a8 8 0 1 0 5 13a7 7 0 0 1-5-13Z"/><circle cx="19" cy="6" r="1.1"/><circle cx="4" cy="24" r=".9"/></g></svg></i> Your profile`;
   $("me").querySelector("text").textContent = (user?.name || "?").charAt(0).toUpperCase();
 }
 

@@ -1438,23 +1438,9 @@ header h1,
 }
 
 /* Profile button, top left, matching the menu button */
-#me {
-  position: fixed;
-  top: calc(12px + env(safe-area-inset-top, 0px));
-  left: 12px;
-  z-index: 5;
-  display: grid;
-  place-items: center;
-  width: clamp(44px, 12vw, 52px);
-  height: clamp(44px, 12vw, 52px);
-  padding: 0;
-  border-radius: 50%;
-  box-shadow: 0 4px 12px #0003;
-}
 #profile {
   width: min(420px, 94vw);
 }
-#me[hidden],
 .menu .dock button[hidden] {
   display: none;
 }
@@ -1483,8 +1469,7 @@ header h1,
 }
 
 /* Menu button: a small stitched page with three lines of verse */
-#burger,
-#me {
+#burger {
   background: #fbf3e2;
   color: #8c4a50;
   border-radius: 14px;
@@ -1510,8 +1495,7 @@ header h1,
   width: 21px;
   translate: -1.5px 0;
 }
-#burger:focus-visible,
-#me:focus-visible {
+#burger:focus-visible {
   outline: 3px solid #8c4a50;
   outline-offset: 3px;
 }
@@ -1926,20 +1910,6 @@ header h1::after {
   background: #f6dcd4;
   border-color: #b5656b;
 }
-#me[data-new]:not([data-new=""])::after {
-  content: attr(data-new);
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  min-width: 20px;
-  padding: 0 5px;
-  border-radius: 99px;
-  background: #b5656b;
-  color: #fff;
-  font:
-    700 0.75rem/20px Quicksand,
-    sans-serif;
-}
 
 /* Profile banner and flower picker */
 #profile .paper {
@@ -2113,8 +2083,7 @@ button {
   #banner {
     height: clamp(96px, 30vw, 130px);
   }
-  #burger,
-  #me {
+#burger {
     min-width: 46px;
     min-height: 46px;
   }
@@ -5080,29 +5049,6 @@ dialog {
 }
 
 /* Profile button: blossom badge */
-html body #me#me {
-  width: 56px;
-  height: 56px;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  box-shadow: none;
-  outline-offset: 2px;
-}
-html body #me#me::before {
-  content: none;
-}
-#me#me svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 2px 3px #0005);
-}
-html body #me#me:focus-visible {
-  outline: 3px solid #f2c879;
-}
 /* Notifications: tap to open, or mark as read */
 html body #profile .note .ngo {
   display: block;
@@ -5170,42 +5116,13 @@ html body dialog#book #talk #clist p.cmt.found {
   --me-sun: 0;
   --me-moon: 1;
 }
-html body #me#me {
-  width: 52px;
-  height: 60px;
-  outline: none;
-  border-radius: 10px;
-  overflow: visible;
-}
-#me#me svg {
-  overflow: visible;
-  filter: drop-shadow(0 3px 3px #0005);
-  transition: rotate 0.2s;
-}
 #me .me-sun {
   opacity: var(--me-sun);
 }
 #me .me-moon {
   opacity: var(--me-moon);
 }
-html body #me#me:hover svg {
-  rotate: -6deg;
-}
-html body #me#me:focus-visible {
-  outline: 3px solid var(--me-edge);
-}
-html body #me#me[data-new]:not([data-new=""])::after {
-  top: -5px;
-  right: -8px;
-  z-index: 2;
-  background: #b5485a;
-  color: #fff;
-  border: 2px solid #fffaf0;
-}
 @media (prefers-reduced-motion: reduce) {
-  #me#me svg {
-    transition: none;
-  }
 }
 
 /* Cover flower tiles; the background option is gone */
@@ -8130,5 +8047,51 @@ html body .stage { margin-top: 28px; }
   --me-bloom: #bcc5ee; --me-bloom-edge: #4b4a7d;
   --me-bird: #a9b4e6; --me-bird-wing: #7c70b0;
 }
-html body #me#me { width: 60px; height: 62px; }
-html body #me#me:hover svg { rotate: -4deg; }
+
+/* Profile: the first item in the menu */
+html body #menu#menu#menu#menu#menu .dock #me i { background: none; box-shadow: none; border: 0; padding: 0; overflow: visible; }
+html body #menu .dock #me svg { display: block; width: 100%; height: 100%; overflow: visible; }
+html body #menu .dock #me[data-new]:not([data-new=""])::after {
+  content: attr(data-new);
+  position: static;
+  margin-left: auto;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: #b5485a;
+  color: #fff;
+  font: 700 0.8rem/22px Quicksand, sans-serif;
+  text-align: center;
+}
+/* a dot on the menu button when there is something new */
+html body #menu:has(#me[data-new]:not([data-new=""], [hidden])) #burger::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e0566c;
+}
+@media (max-width: 560px) {
+  html body #menu#menu#menu#menu#menu.shown .dock #me:not([hidden]) {
+    grid-column: 1 / -1;
+    --hint: "Your poems and notes";
+  }
+  html body #menu#menu#menu#menu#menu.shown .dock #me i { width: 34px; height: 34px; }
+}
+@media (max-width: 560px) {
+  html body #menu#menu#menu#menu#menu.shown .dock #me i { width: 22px; height: 22px; }
+  html body #menu#menu#menu#menu#menu.shown .dock #me:not([hidden])::after {
+    margin: 0;
+    justify-self: start;
+    text-align: left;
+  }
+  html body #menu#menu#menu#menu#menu.shown .dock #me[data-new]:not([data-new=""], [hidden])::after {
+    content: "New notes: " attr(data-new);
+    background: none;
+    color: #a3364a;
+    padding: 0;
+  }
+}
