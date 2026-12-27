@@ -1925,7 +1925,7 @@ document
   .querySelector("main")
   .append($("theme"), $("daily"), $("sound"));
 // your profile sits first in the menu
-document.querySelector(".menu .dock").prepend($("me"));
+document.querySelector(".menu .toc-menu").prepend($("me"));
 
 // Font pickers that open inside the form. The hidden selects still hold the values.
 // the book title gets its own font, saved in the book's title-font slot
