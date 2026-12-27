@@ -8073,14 +8073,44 @@ html body #shelves .hang::after { zoom: 1.1112; }
   html body .stage { margin-top: 16px; }
 }
 
-/* Header spacing: even gaps from the title down to the rod */
-html body header #hello { margin-top: 8px !important; }
-html body header #search { margin-top: 14px; }
-html body #status { margin-block: 16px 0; }
-html body .stage { margin-top: 44px; }
+/* Header spacing: title and greeting together, the hint tucked under search, open space above the rod */
+html body header #hello { margin-top: 10px !important; }
+html body header #search { margin-top: 16px; }
+html body #status { margin-block: 6px 0; }
+html body .stage { margin-top: 52px; }
 @media (max-width: 600px), (max-height: 600px) {
-  html body header #hello { margin-top: 4px !important; }
-  html body header #search { margin-top: 8px; }
-  html body #status { margin-top: 12px; }
-  html body .stage { margin-top: 32px; }
+  html body header #hello { margin-top: 6px !important; }
+  html body header #search { margin-top: 12px; }
+  html body #status { margin-top: 4px; }
+  html body .stage { margin-top: 38px; }
+}
+
+/* Tidier column: readable greeting, message as a small label, books clear of the garden */
+html body header #hello { opacity: 1; }
+html body #status:not(:empty) {
+  width: fit-content;
+  max-width: min(92vw, 560px);
+  margin-inline: auto;
+  padding: 4px 16px;
+  border: 1px dashed color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  text-align: center;
+  text-wrap: balance;
+}
+@media (min-width: 601px) and (max-width: 1100px) and (max-height: 950px) {
+  html body #shelves .hang { zoom: 0.82; }
+  html body #shelves .hang::after { zoom: 1.2196; }
+}
+
+/* Bigger title on every screen */
+html body header h1 { font-size: clamp(2.7rem, 1.4rem + 5.6vw, 5.2rem); line-height: 1.1; }
+@media (max-height: 600px) {
+  html body header h1 { font-size: clamp(2.4rem, 9vh, 3.4rem); }
+}
+
+/* Rod a little higher */
+html body .stage { margin-top: 28px; }
+@media (max-width: 600px), (max-height: 600px) {
+  html body .stage { margin-top: 24px; }
 }
