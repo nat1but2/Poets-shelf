@@ -475,6 +475,11 @@ function listMarks() {
   );
   if (!found.length)
     $("mlist").textContent = "No bookmarks yet. Open a poem and tap Bookmark.";
+  if (syncError && user && Object.keys(load("pending:" + user.id, {})).length) {
+    const warn = el("p", "syncwarn", `Not synced to your other devices yet. Sign out and sign in again. (${syncError})`);
+    warn.setAttribute("role", "status");
+    $("mlist").append(warn);
+  }
 }
 $("marks").onclick = () => {
   listMarks();
@@ -2303,7 +2308,8 @@ function setMark(key, on) {
   keepMarks(on ? [...new Set([...marks, key])] : marks.filter((k) => k !== key));
   sendMarks();
 }
-let sending = false;
+let sending = false,
+  syncError = "";
 async function sendMarks() {
   if (sending || !user || !apiReady) return;
   sending = true;
@@ -2311,18 +2317,27 @@ async function sendMarks() {
     store = "pending:" + owner.id;
   try {
     let next;
+    await checkLikes(); // see what other devices saved before adding to it
     // one at a time, including anything tapped while an earlier one was saving
     while (user === owner && (next = Object.entries(load(store, {}))[0])) {
       const [poem, on] = next;
-      const row = { poem, name: owner.name, text: MARK + (on ? 1 : 0), at: Date.now() };
+      // always later than the last change for this poem, even if another device's clock runs fast
+      const last = comments.reduce(
+        (t, c) => (c.name === owner.name && c.poem === poem && c.text.startsWith(MARK) ? Math.max(t, c.at) : t),
+        0,
+      );
+      const row = { poem, name: owner.name, text: MARK + (on ? 1 : 0), at: Math.max(Date.now(), Number(last) + 1) };
       await saveRow("comments", row);
       comments.push(row);
       const left = load(store, {});
       if (left[poem] === on) delete left[poem];
       localStorage.setItem(store, JSON.stringify(left));
     }
+    syncError = "";
   } catch (e) {
-    // still pending: tried again at the next sync
+    // still pending: tried again at the next sync, and shown in Bookmarks
+    syncError = e.message || "Could not save";
+    if ($("mbox").open) listMarks();
   }
   sending = false;
 }
@@ -2347,3 +2362,6 @@ function syncMarks() {
   sendMarks();
 }
 document.addEventListener("visibilitychange", () => checkLikes());
+addEventListener("focus", () => checkLikes());
+addEventListener("pageshow", () => checkLikes());
+$("burger").addEventListener("click", () => checkLikes());

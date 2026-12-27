@@ -4485,3 +4485,4 @@ html body #mbox#mbox #mlist .bm .bm-open:focus-visible { outline: 3px solid var(
 /* buttons that are hidden stay hidden (no heart or bookmark on the contents page) */
 html body #book#book#book#book .leafpage .nav :is(#heart, #toc, #mark, #talkbtn)[hidden] { display: none; }
 html body #book#book#book#book#book .leafpage .nav button[hidden] { display: none; }
+html body #mbox#mbox #mlist .syncwarn { grid-column: 1 / -1; margin: 0; font-size: 0.8rem; color: var(--p-soft); }
