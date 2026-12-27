@@ -8098,7 +8098,7 @@ html body #menu:has(#me[data-new]:not([data-new=""], [hidden])) #burger::after {
 
 /* Larger profile icon; the side margins keep its label in line with the rest */
 @media (min-width: 561px) {
-  html body #menu#menu#menu#menu#menu#menu .dock #me i { flex: none; width: 48px; height: 50px; margin: -6px -6px; }
+  html body #menu#menu#menu#menu#menu#menu .dock #me i { flex: none; width: 48px; height: 50px; margin: -6px -9px; }
 }
 @media (max-width: 560px) {
   html body #menu#menu#menu#menu#menu#menu.shown .dock #me i { width: 34px; height: 35px; margin: -5px 0; }
@@ -8106,3 +8106,25 @@ html body #menu:has(#me[data-new]:not([data-new=""], [hidden])) #burger::after {
 @media (max-width: 560px) {
   html body #menu#menu#menu#menu#menu#menu.shown .dock #me:not([hidden]) { grid-template-columns: 34px 1fr; }
 }
+
+/* Phone profile drawer: wreath on the left, name and hint beside it, all inside the label */
+@media (max-width: 560px) {
+  html body #menu#menu#menu#menu#menu#menu.shown .dock #me:not([hidden]) {
+    grid-template-columns: 46px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+  html body #menu#menu#menu#menu#menu#menu.shown .dock #me i {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: center;
+    width: 46px;
+    height: 48px;
+    margin: 0;
+  }
+  html body #menu#menu#menu#menu#menu#menu.shown .dock #me:not([hidden])::after {
+    grid-area: 2 / 2 / 3 / 3;
+    align-self: start;
+  }
+}
+
+/* keep the greeting from leaving one word on its own line */
+#status { text-wrap: balance; }
