@@ -7903,3 +7903,102 @@ html body #write#write#write .fontpick summary {
   background: transparent;
   border-radius: inherit;
 }
+
+/* Today's poem: a letter beside an arched garden window (on top on phones) */
+html body #today#today#today .paper {
+  padding: 16px 20px 20px;
+  border: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 24px;
+  text-align: left;
+}
+html body #today#today#today .stamp {
+  height: 160px;
+  min-height: 0;
+  margin: 0;
+  border: 4px solid var(--accent);
+  border-radius: 999px 999px 14px 14px;
+  outline: 0;
+}
+html body #today#today#today #ddate {
+  display: block;
+  margin: 14px 0 0;
+  padding: 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+}
+html body #today#today#today #dtitle {
+  margin: 4px 0 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+html body #today#today#today #dtitle::after { content: none; }
+html body #today#today#today #dlines {
+  margin: 14px 0 8px;
+  padding: 0 0 0 14px;
+  border-left: 2px dotted var(--accent);
+  white-space: pre-line;
+}
+html body #today#today#today :is(#dlines *, #dpoet) { text-align: left; }
+html body #today#today#today #dpoet { margin: 0 0 18px; text-align: right; }
+html body #today#today#today #dread { border-radius: 14px; }
+
+/* close button: a plain round button with a drawn cross */
+html body #today#today#today .paper .x {
+  position: absolute;
+  grid-area: auto;
+  top: 12px;
+  right: 12px;
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 2px 8px #0005;
+  font-size: 0;
+  z-index: 2;
+}
+html body #today#today#today .paper .x::before,
+html body #today#today#today .paper .x::after {
+  content: "";
+  position: absolute;
+  inset: auto;
+  top: calc(50% - 1px);
+  left: 11px;
+  width: 18px;
+  height: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: none;
+  rotate: none;
+  transform: rotate(45deg);
+}
+html body #today#today#today .paper .x::after { transform: rotate(-45deg); }
+html body #today#today#today .paper .x:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+@media (min-width: 701px) and (min-height: 501px) {
+  html body dialog#today#today#today { width: min(780px, 94vw); }
+  html body #today#today#today .paper {
+    grid-template-columns: 3fr 2fr;
+    column-gap: 32px;
+    padding: 28px;
+  }
+  html body #today#today#today .paper > :not(.x) { grid-column: 1; }
+  html body #today#today#today .paper > .stamp {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    height: 100%;
+    min-height: 400px;
+  }
+  html body #today#today#today #ddate { justify-self: start; margin: 0; }
+  html body #today#today#today #dread { margin: 0; align-self: end; }
+}
