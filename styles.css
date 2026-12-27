@@ -7897,3 +7897,9 @@ html body #mbox#mbox #mlist .syncwarn {
   font-size: 0.8rem;
   color: var(--p-soft);
 }
+
+/* Font boxes: let the rounded box show its own fill, so the square summary doesn't cover its corners */
+html body #write#write#write .fontpick summary {
+  background: transparent;
+  border-radius: inherit;
+}
